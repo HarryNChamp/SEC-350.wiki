@@ -9,7 +9,9 @@
 To delete a protocol: delete protocols rip network '_insert subject here_'
 
 Deliverable 7:
+
 fw-mgmt
+
 set interfaces ethernet eth0 address '172.16.150.3/24'  
 set interfaces ethernet eth0 description 'sec350-lan',  
 set interfaces ethernet eth1 address '172.16.200.2/28',  
