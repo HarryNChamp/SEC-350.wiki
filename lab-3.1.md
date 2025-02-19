@@ -8,7 +8,6 @@
 
 To delete a protocol: delete protocols rip network '_insert subject here_'
 
-Deliverable 7:
 
 fw-mgmt
 
