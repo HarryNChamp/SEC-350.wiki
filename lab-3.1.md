@@ -8,7 +8,7 @@
 
 To delete a protocol: delete protocols rip network '_insert subject here_'
 
-
+```bash
 fw-mgmt
 
 set interfaces ethernet eth0 address '172.16.150.3/24'  
