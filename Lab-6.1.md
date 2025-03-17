@@ -37,10 +37,10 @@ sudo netplan try
 Port Forwarding and Firewall Adjustments for VyOS
 VyOS is an open-source network OS used for routing, firewalling, and VPN configurations.
 
-Port Forwarding on VyOS
+### Port Forwarding on VyOS
 Port forwarding is useful for exposing internal services (like SSH, HTTP) to external clients.
 
-Enter Configuration Mode
+### Enter Configuration Mode
 
 configure
 Set Up Destination NAT (Port Forwarding) Forward external TCP port 2222 to an internal SSH server (192.168.1.10:22).
@@ -57,7 +57,7 @@ commit
 save
 exit
 Firewall Adjustments in VyOS
-Create a Firewall Rule to Allow SSH
+### Create a Firewall Rule to Allow SSH
 
 set firewall name WAN-IN rule 20 action accept
 set firewall name WAN-IN rule 20 description "Allow SSH Port Forward"
@@ -72,8 +72,8 @@ exit
 Creating a Passwordless User on a Jump Box
 A jump box is a bastion host used to access internal network resources securely.
 
-Steps to Create a Passwordless User
-Create a New User
+### Steps to Create a Passwordless User
+### Create a New User
 
 sudo adduser jumpuser
 Set Passwordless Authentication
