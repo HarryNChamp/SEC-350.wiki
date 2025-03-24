@@ -1,4 +1,89 @@
 ## EDGE
+# Base Configuration
+conf
+
+set system name-server 10.0.17.2
+
+set system host-name edge-harry
+
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+
+# Ethernet Interface Setup
+
+set interfaces ethernet eth0 description Sec350-WAN
+
+set interfaces ethernet eth1 description Sec350-DMZ
+
+set interfaces ethernet eth2 description Sec350-LAN
+
+set interfaces ethernet eth0 address 10.0.17.138/24
+
+set interfaces ethernet eth1 address 172.16.50.2/29
+
+set interfaces ethernet eth2 address 172.16.150.2/24
+
+# RIP Routing Setup
+
+set protocols rip interface eth1
+
+set protocols rip interface eth2
+
+set protocols rip network 172.16.50.0/29
+
+set protocols rip network 172.16.150.0/24
+
+# NAT Rules
+
+# Rule 10 - DMZ (172.16.50.0/29) to WAN
+
+set nat source rule 10 description "NAT DMZ to WAN"
+
+set nat source rule 10 outbound-interface eth0
+
+set nat source rule 10 source address 172.16.50.0/29
+
+set nat source rule 10 translation address masquerade
+
+# Rule 20 - LAN (172.16.150.0/24) to WAN
+
+set nat source rule 20 description "NAT LAN to WAN"
+
+set nat source rule 20 outbound-interface eth0
+
+set nat source rule 20 source address 172.16.150.0/24
+
+set nat source rule 20 translation address masquerade
+
+# Rule 30 - MGMT (172.16.200.0/28) to WAN
+
+set nat source rule 30 description "MGMT to WAN"
+
+set nat source rule 30 outbound-interface eth0
+
+set nat source rule 30 source address 172.16.200.0/28
+
+set nat source rule 30 translation address masquerade
+
+# DNS Forwarding Configuration
+
+set service dns forwarding allow-from 172.16.50.0/29
+
+set service dns forwarding allow-from 172.16.150.0/24
+
+set service dns forwarding allow-from 172.16.200.0/28
+
+set service dns forwarding listen-address 172.16.50.2
+
+set service dns forwarding listen-address 172.16.150.2
+
+set service dns forwarding listen-address 172.16.200.2
+
+set service dns forwarding system
+
+commit
+
+save
+
 
 ## NGINX
 
