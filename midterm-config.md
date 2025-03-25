@@ -164,73 +164,112 @@ cd /etc/netplan
 sudo vi 00-installer-config.yaml
 
 ### Insert the following Netplan configuration:
-network:
-  ethernets:
-    ens160:
-      dhcp4: false
-      addresses:
-        - 172.16.150.3/24
-      nameservers:
-        addresses: [172.16.150.2]
-      routes:
-        - to: default
-          via: 172.16.150.2
-  version: 2
+![image](https://github.com/user-attachments/assets/207f7d92-807b-49a7-8842-909183218dac)
 
 ### Apply Netplan configuration
+
 sudo netplan apply
 
+
 ### Set the hostname
+
 sudo hostnamectl set-hostname DHCP01-harry
 
 ### User Creation
+
 sudo adduser harry
+
 sudo usermod -aG sudo harry
+
 sudo passwd harry
 
+
 ### SSH Key User Configuration
+
 sudo adduser harry-jump
+
 sudo mkdir -p /home/harry-jump/.ssh
+
 sudo touch /home/harry-jump/.ssh/authorized_keys
+
 sudo chmod 700 /home/harry-jump/.ssh
+
 sudo chmod 600 /home/harry-jump/.ssh/authorized_keys
+
 sudo chown -R harry-jump:harry-jump /home/harry-jump/.ssh
+
+
 
 echo "harry-jump ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/harry-jump
 
+
+
 ### DHCP Installation & Setup
+
 sudo apt update -y
+
 sudo apt upgrade -y
+
 sudo apt install -y isc-dhcp-server
+
 sudo systemctl enable isc-dhcp-server
+
 sudo systemctl start isc-dhcp-server
+
 sudo systemctl status isc-dhcp-server
+
+
 
 ### Edit DHCP configuration
+
 sudo vi /etc/dhcp/dhcpd.conf
 
+
+
 ### Insert this DHCP subnet configuration:
+
 subnet 172.16.150.0 netmask 255.255.255.0 {
+
   range 172.16.150.100 172.16.150.150;
+
   option routers 172.16.150.2;
+
   option subnet-mask 255.255.255.0;
+
   option domain-name-servers 172.16.150.2;
+
 }
 
+
+
 ### Identify your network interface
+
 ip a  # locate ethernet header (e.g., ens160)
 
+
+
 ### Configure DHCP server interface
+
 sudo vi /etc/default/isc-dhcp-server
 
+
+
 ### Update the following line with your interface
+
 INTERFACESv4="ens160"
 
+
+
 ### Restart DHCP server to apply changes
+
 sudo systemctl restart isc-dhcp-server
+
 sudo systemctl status isc-dhcp-server
 
+
+
 ## Traveler 
+
 
 ![image](https://github.com/user-attachments/assets/77851923-96be-4241-a119-9055f567d09a)
 
