@@ -230,7 +230,7 @@ INTERFACESv4="ens160"
 sudo systemctl restart isc-dhcp-server
 sudo systemctl status isc-dhcp-server
 
-# Traveler 
+## Traveler 
 
 ![image](https://github.com/user-attachments/assets/77851923-96be-4241-a119-9055f567d09a)
 
