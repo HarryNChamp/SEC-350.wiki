@@ -1,7 +1,10 @@
 ## Basic Cabling
 Traveler: Default Gateway: 10.0.17.138 on WAN
+
 Edge01: 3 Network Adapters (Make sure you pay attention to order!)
+
 NGINX01: Default Gateway: 172.16.50.2 on DMZ
+
 DHCP01: Default Gateway: 172.16.150.2 on LAN
 
 ## EDGE
