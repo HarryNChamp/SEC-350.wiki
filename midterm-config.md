@@ -143,7 +143,7 @@ sudo chown -R harry-jump:harry-jump /home/harry-jump/.ssh
 echo "harry-jump ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/harry-jump
 
 
-# DO THIS AFTER EVERYTHING ELSE
+# DO THIS AFTER EVERYTHING ELSE (this is on edge2)
 
 ### Port Forwarding NGINX
 
