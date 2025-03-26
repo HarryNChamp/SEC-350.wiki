@@ -40,7 +40,7 @@ set protocols rip network 172.16.150.0/24
 
 ### NAT Rules
 
-###Rule 10 - DMZ (172.16.50.0/29) to WAN
+###Rule 10: DMZ to WAN
 
 set nat source rule 10 description "NAT DMZ to WAN"
 
@@ -50,7 +50,7 @@ set nat source rule 10 source address 172.16.50.0/29
 
 set nat source rule 10 translation address masquerade
 
-### Rule 20 - LAN (172.16.150.0/24) to WAN
+### Rule 20: LAN to WAN
 
 set nat source rule 20 description "NAT LAN to WAN"
 
@@ -60,7 +60,7 @@ set nat source rule 20 source address 172.16.150.0/24
 
 set nat source rule 20 translation address masquerade
 
-### Rule 30 - MGMT (172.16.200.0/28) to WAN
+### Rule 30: MGMT to WAN
 
 set nat source rule 30 description "MGMT to WAN"
 
@@ -138,6 +138,7 @@ sudo chmod 600 /home/harry-jump/.ssh/authorized_keys
 sudo chown -R harry-jump:harry-jump /home/harry-jump/.ssh
 
 echo "harry-jump ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/harry-jump
+
 
 # DO THIS AFTER EVERYTHING ELSE
 
