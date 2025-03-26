@@ -135,7 +135,7 @@ echo "harry-jump ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/harry-jump
 
 # DO THIS AFTER EVERYTHING ELSE
 
-## Port Forwarding NGINX
+### Port Forwarding NGINX
 
 configure
 
@@ -157,7 +157,7 @@ save
 
 
 
-## Zone Interfaces
+### Zone Interfaces
 
 configure
 
@@ -173,7 +173,7 @@ save
 
 
 
-## Firewall WAN-to-DMZ Setup
+### Firewall WAN-to-DMZ Setup
 
 configure
 
@@ -199,7 +199,7 @@ save
 
 
 
-## Firewall DMZ-to-WAN Setup
+### Firewall DMZ-to-WAN Setup
 
 configure
 
@@ -219,7 +219,7 @@ save
 
 
 
-## Firewall LAN-to-WAN Setup 
+### Firewall LAN-to-WAN Setup 
 
 configure
 
@@ -235,7 +235,7 @@ save
 
 
 
-## Firewall WAN-to-LAN Setup 
+### Firewall WAN-to-LAN Setup 
 
 set firewall name WAN-to-LAN default-action drop
 
@@ -255,7 +255,7 @@ save
 
 
 
-## Firewall LAN-to-DMZ Setup 
+### Firewall LAN-to-DMZ Setup 
 
 configure
 
@@ -306,7 +306,7 @@ commit
 save
 
 
-##  Firewall DMZ-to-LAN Setup 
+###  Firewall DMZ-to-LAN Setup 
 
 set firewall name DMZ-to-LAN default-action drop
 
