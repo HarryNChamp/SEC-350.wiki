@@ -147,7 +147,7 @@ set nat destination rule 10 translation port 80
 
 set nat destination rule 10 protocol tcp
 
-set nat destination rule 10 description "HTTP>NGINX"
+set nat destination rule 10 description "HTTP TO NGINX"
 
 set nat destination rule 10 source port 80
 
@@ -271,7 +271,7 @@ set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
 
 set firewall name LAN-to-DMZ rule 10 protocol tcp
 
-set firewall name LAN-to-DMZ rule 10 destination port 80,443
+set firewall name LAN-to-DMZ rule 10 destination port 80, 443
 
 set firewall name LAN-to-DMZ rule 20 action accept
 
@@ -323,7 +323,6 @@ set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
 commit
 
 save
-
 
 
 
