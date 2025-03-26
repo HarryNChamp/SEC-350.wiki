@@ -337,7 +337,7 @@ save
 
 
 
-### NGINX Installation 
+# NGINX Installation 
 
 
 sudo apt update -y
