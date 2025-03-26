@@ -468,5 +468,6 @@ sudo systemctl status isc-dhcp-server
 
 
 ![image](https://github.com/user-attachments/assets/77851923-96be-4241-a119-9055f567d09a)
+ip is 10.0.17.38
 
 
