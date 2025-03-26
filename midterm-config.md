@@ -363,7 +363,7 @@ sudo tee /var/www/html/index.html
 
 sudo systemctl restart nginx
 
-#DHCP
+## DHCP
 ### Navigate to Netplan configuration directory
 cd /etc/netplan
 sudo vi 00-installer-config.yaml
